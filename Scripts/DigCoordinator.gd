@@ -19,8 +19,6 @@ func reset():
 
 func set_tilemap(t: TileMap):
 	self.tilemap = t
-	self.tilemap.connect("wall_marked_for_digging", Callable(self, "_on_wall_marked_for_digging"))
-	self.tilemap.connect("wall_unmarked_for_digging", Callable(self, "_on_wall_unmarked_for_digging"))
 	
 func set_imps(i: Array[Imp]):
 	self.imps = i
@@ -29,6 +27,7 @@ func create_tile_data(tile_pos: Vector2) -> void:
 	var data = DigTileData.new()
 	data.tile_pos = tile_pos
 	data.global_pos = tilemap.map_to_local(tile_pos)
+	data.max_damage = tilemap.get_cell_tile_data(0, tile_pos).get_custom_data("HEALTH")
 	tile_data[tile_pos] = data
 
 func update_tile_assignments():
@@ -56,14 +55,13 @@ func do_damage_by_imp(tile: DigTileData) -> void:
 		return
 	
 	tile.damage += 1
-	
-	if tile.damage < 3:
-		tilemap.set_cell(0, tile.tile_pos, 0, Vector2(4 + tile.damage, 0))
-	else:
-		tilemap.set_cell(0, tile.tile_pos, 0, Vector2(0, 1))
+
+	if tile.is_destroyed():
 		marked_tiles.erase(tile)
 		assignments[tile].stop_digging()
 		assignments.erase(tile)
+		
+	update_cell_tile(tile)	
 		
 func can_do_damage_by_imp(tile: DigTileData):
 	var imp = assignments[tile] as Imp
@@ -79,20 +77,35 @@ func get_available_imps() -> Array[Imp]:
 	return imps.filter(func(imp: Imp):
 		return not imp.is_digging()
 	)
-
-func _on_wall_marked_for_digging(tile_pos: Vector2): 
+	
+func wall_clicked(tile_pos: Vector2):
+	var cell_tile_data = tilemap.get_cell_tile_data(0, tile_pos)
+	
+	if cell_tile_data == null:
+		return
+	
+	if not cell_tile_data.get_custom_data('IS_DIGGABLE'):
+		return
+	
 	if not tile_data.has(tile_pos):
 		create_tile_data(tile_pos)
 		
 	var tile = tile_data.get(tile_pos)
-	marked_tiles.push_back(tile)	
-	
-func _on_wall_unmarked_for_digging(tile_pos: Vector2):
-	var tile = tile_data.get(tile_pos)
-	
-	if assignments.has(tile):
-		assignments[tile].stop_digging()
-		assignments.erase(tile)
+	if not marked_tiles.has(tile):
+		marked_tiles.push_back(tile)
+	else:
+		if assignments.has(tile):
+			assignments[tile].stop_digging()
+			assignments.erase(tile)
+			
+		marked_tiles.erase(tile)
 		
-	marked_tiles.remove_at(marked_tiles.find(tile))
-
+	update_cell_tile(tile)
+		
+func update_cell_tile(tile_data: DigTileData):	
+	if tile_data.is_destroyed():
+		tilemap.set_cell(0, tile_data.tile_pos, 0, Vector2(0, 1))
+	else:
+		var tile_index = Vector2((4 if marked_tiles.has(tile_data) else 0) + tile_data.damage, 0)
+		tilemap.set_cell(0, tile_data.tile_pos, 0, tile_index)
+	
