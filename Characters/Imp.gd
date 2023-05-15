@@ -1,0 +1,88 @@
+class_name Imp
+extends CharacterBody2D
+
+@onready var navigation_agent = $NavigationAgent2D
+@export var wander_radius = 50
+@export var idle_time = 2.0
+@export var move_speed = 100.0
+var movement_delta: float
+
+var initial_position
+var target_position
+var idle_timer = 0.0
+
+var digging = false
+var digging_tile: DigTileData = null
+
+func is_digging():
+	return digging
+	
+func start_digging(tile: DigTileData):
+	if digging: 
+		return
+		
+	digging_tile = tile
+	target_position = tile.global_pos
+	navigation_agent.target_position = tile.global_pos
+	digging = true
+	print("Move to digging location")
+	
+func stop_digging():
+	digging = false
+	$AnimatedSprite2D.animation = "Idle"
+	digging_tile = null
+	navigation_agent.target_position = position
+
+func _ready():
+	$AnimatedSprite2D.animation = "Idle"
+	navigation_agent.velocity_computed.connect(Callable(_on_velocity_computed))
+	initial_position = position
+	target_position = initial_position
+	navigation_agent.target_position = target_position	
+
+func _process(delta):
+	# Check if the character has reached the target position
+	if position.distance_to(navigation_agent.get_final_position()) < 1 and not digging:
+		# Increment the idle timer
+		idle_timer += delta
+		if idle_timer >= idle_time:
+			# Reset the idle timer
+			idle_timer = 0.0
+
+			# Generate a random target position within the wander radius
+			var random_angle = randf_range(0, 2 * PI)
+			var random_distance = randf_range(0, wander_radius)
+			var random_offset = Vector2(cos(random_angle), sin(random_angle)) * random_distance
+
+			# Set the target node's position
+			target_position = initial_position + random_offset
+			navigation_agent.target_position = target_position
+	elif navigation_agent.is_navigation_finished() and digging:
+		$AnimatedSprite2D.animation = "Digging"
+		if ($DigTimer.is_stopped()):
+			$DigTimer.start()
+	
+func _physics_process(delta):
+	if position.distance_to(navigation_agent.get_final_position()) > 1:
+		movement_delta = move_speed * delta
+		# Move the character towards the target position
+		var direction = position.direction_to(navigation_agent.get_next_path_position())
+		velocity = direction * move_speed
+		navigation_agent.set_velocity(velocity)
+#		move_and_slide()	
+		
+func get_closest_reachable_position(location: Vector2) -> Vector2:
+	var current_target = navigation_agent.target_position
+	navigation_agent.target_position = location
+	var final_position = navigation_agent.get_final_position()
+	navigation_agent.target_position = current_target
+	
+	return final_position
+
+func _on_velocity_computed(safe_velocity: Vector2) -> void:
+	velocity = safe_velocity
+	move_and_slide()
+
+func _on_dig_timer_timeout():
+	if digging and digging_tile != null:
+		DigCoordinator.do_damage_by_imp(digging_tile)

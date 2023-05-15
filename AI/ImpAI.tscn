@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3 uid="uid://dyh8mes0b1r62"]
+
+[ext_resource type="Script" path="res://addons/beehave/nodes/beehave_tree.gd" id="1_2qett"]
+
+[node name="ImpAI" type="Node"]
+script = ExtResource("1_2qett")
