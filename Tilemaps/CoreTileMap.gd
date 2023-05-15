@@ -5,7 +5,7 @@ func _input(event):
 		if event.button_index == MOUSE_BUTTON_LEFT and event.pressed:
 			var tile_pos = world_to_map(get_global_mouse_position())
 			
-			DigCoordinator.wall_clicked(tile_pos)
+			TileCoordinator.wall_clicked(tile_pos)
 				
 
 func world_to_map(world_pos):

@@ -1,9 +1,9 @@
 extends Node2D
 
 func _ready():
-	DigCoordinator.reset()
-	DigCoordinator.set_tilemap($MainTilemap)
-	DigCoordinator.set_imps(get_imps())
+	TileCoordinator.reset()
+	TileCoordinator.set_tilemap($MainTilemap)
+	TileCoordinator.set_imps(get_imps())
 	
 func get_imps() -> Array[Imp]:
 	var imps: Array[Imp] = []

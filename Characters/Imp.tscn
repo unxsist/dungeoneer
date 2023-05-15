@@ -1,7 +1,19 @@
-[gd_scene load_steps=8 format=3 uid="uid://dpmiqf4q5ufqn"]
+[gd_scene load_steps=11 format=3 uid="uid://dpmiqf4q5ufqn"]
 
 [ext_resource type="Script" path="res://Characters/Imp.gd" id="1_mmkv7"]
 [ext_resource type="Texture2D" uid="uid://b3tpe7x0o3tvl" path="res://Sprites/sprites.png" id="1_uhbns"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4s0x1"]
+atlas = ExtResource("1_uhbns")
+region = Rect2(0, 64, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_q2a71"]
+atlas = ExtResource("1_uhbns")
+region = Rect2(64, 64, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_b2txl"]
+atlas = ExtResource("1_uhbns")
+region = Rect2(96, 64, 32, 32)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_47l40"]
 atlas = ExtResource("1_uhbns")
@@ -17,6 +29,20 @@ region = Rect2(0, 64, 32, 32)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_ipntf"]
 animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4s0x1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_q2a71")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_b2txl")
+}],
+"loop": true,
+"name": &"Claiming",
+"speed": 5.0
+}, {
 "frames": [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_47l40")
@@ -45,8 +71,8 @@ script = ExtResource("1_mmkv7")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
 sprite_frames = SubResource("SpriteFrames_ipntf")
-animation = &"Idle"
-autoplay = "Digging"
+animation = &"Claiming"
+autoplay = "Idle"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
 shape = SubResource("CircleShape2D_kj7sf")
@@ -55,9 +81,14 @@ shape = SubResource("CircleShape2D_kj7sf")
 path_desired_distance = 10.0
 target_desired_distance = 5.0
 avoidance_enabled = true
-time_horizon = 3.0
+radius = 5.0
 debug_enabled = true
 
 [node name="DigTimer" type="Timer" parent="."]
 
+[node name="ClaimTimer" type="Timer" parent="."]
+wait_time = 5.0
+one_shot = true
+
 [connection signal="timeout" from="DigTimer" to="." method="_on_dig_timer_timeout"]
+[connection signal="timeout" from="ClaimTimer" to="." method="_on_claim_timer_timeout"]

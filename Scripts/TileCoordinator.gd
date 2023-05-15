@@ -4,12 +4,14 @@ var tile_data = {}
 var marked_tiles: Array[DigTileData] = []
 
 var assignments = {}
+var claim_assignments = {}
 
 var tilemap: TileMap = null
 var imps: Array[Imp] = []
 
 func _process(delta):
-	update_tile_assignments()
+	update_digging_assignments()
+	update_claiming_assignments()
 	
 func reset():
 	self.tile_data.clear()
@@ -19,23 +21,38 @@ func reset():
 
 func set_tilemap(t: TileMap):
 	self.tilemap = t
+	self.collect_tile_data()
 	
 func set_imps(i: Array[Imp]):
 	self.imps = i
 	
-func create_tile_data(tile_pos: Vector2) -> void:
+func collect_tile_data():
+	var unclaimed_cells = tilemap.get_used_cells_by_id(0, 0, Vector2(0, 1))
+	
+	for tile_pos in unclaimed_cells:
+		var tile = create_tile_data(tile_pos)
+		tile.claimable = true
+		
+	var claimed_cells = tilemap.get_used_cells_by_id(0, 0, Vector2(1, 1))
+	
+	for tile_pos in claimed_cells:
+		var tile = create_tile_data(tile_pos)
+		tile.is_claimed = true
+	
+func create_tile_data(tile_pos: Vector2) -> DigTileData:
 	var data = DigTileData.new()
 	data.tile_pos = tile_pos
 	data.global_pos = tilemap.map_to_local(tile_pos)
 	data.max_damage = tilemap.get_cell_tile_data(0, tile_pos).get_custom_data("HEALTH")
 	tile_data[tile_pos] = data
+	return data
 
-func update_tile_assignments():
+func update_digging_assignments():
 	var unassigned_tiles = get_unassigned_tiles()	
 	if unassigned_tiles.size() == 0:
 		return
 	
-	var available_imps = get_available_imps()
+	var available_imps = get_available_imps_for_digging()
 	if available_imps.size() == 0:
 		return
 		
@@ -46,8 +63,32 @@ func update_tile_assignments():
 		
 		for tile in unassigned_tiles:
 			if imp.get_closest_reachable_position(tile.global_pos).distance_to(tile.global_pos) < 35:			
+				if imp.is_claiming():
+					claim_assignments.erase(imp.claiming_tile)
+					imp.stop_claiming()
+				
 				imp.start_digging(tile)
 				assignments[tile] = imp
+				return
+				
+func update_claiming_assignments():
+	var unclaimed_tiles = get_unclaimsded_tiles()	
+	if unclaimed_tiles.size() == 0:
+		return
+	
+	var available_imps = get_available_imps_for_claiming()
+	if available_imps.size() == 0:
+		return
+		
+	for imp in available_imps:	
+		unclaimed_tiles.sort_custom(func(tileA: DigTileData, tileB: DigTileData):
+			return imp.position.distance_to(tileA.global_pos) < imp.position.distance_to(tileB.global_pos)	
+		)
+		
+		for tile in unclaimed_tiles:
+			if imp.get_closest_reachable_position(tile.global_pos).distance_to(tile.global_pos) < 35:			
+				imp.start_claiming(tile)
+				claim_assignments[tile] = imp
 				return
 		
 func do_damage_by_imp(tile: DigTileData) -> void:
@@ -60,6 +101,7 @@ func do_damage_by_imp(tile: DigTileData) -> void:
 		marked_tiles.erase(tile)
 		assignments[tile].stop_digging()
 		assignments.erase(tile)
+		tile.claimable = true
 		
 	update_cell_tile(tile)	
 		
@@ -67,15 +109,42 @@ func can_do_damage_by_imp(tile: DigTileData):
 	var imp = assignments[tile] as Imp
 	
 	return imp.position.distance_to(tile.global_pos) < 35
+	
+func claim_tile(tile: DigTileData) -> void:
+	if not can_claim_tile_by_imp(tile):
+		return
+	
+	tile.claimable = false
+	tile.is_claimed = true
+	
+	claim_assignments[tile].stop_claiming()
+	claim_assignments.erase(tile)
+		
+	update_cell_tile(tile)	
+
+func can_claim_tile_by_imp(tile: DigTileData):
+	var imp = claim_assignments[tile] as Imp
+	
+	return imp.position.distance_to(tile.global_pos) < 35
 
 func get_unassigned_tiles() -> Array[DigTileData]:
 	return marked_tiles.filter(func(tile: DigTileData):
 		return not assignments.has(tile)	
 	)
+
+func get_unclaimed_tiles() -> Array:
+	return tile_data.values().filter(func(tile: DigTileData):
+		return tile.claimable and not claim_assignments.has(tile)
+	)
 	
-func get_available_imps() -> Array[Imp]:
+func get_available_imps_for_digging() -> Array[Imp]:
 	return imps.filter(func(imp: Imp):
 		return not imp.is_digging()
+	)
+	
+func get_available_imps_for_claiming() -> Array[Imp]:
+	return imps.filter(func(imp: Imp):
+		return not imp.is_digging() and not imp.is_claiming()
 	)
 	
 func wall_clicked(tile_pos: Vector2):
@@ -103,6 +172,10 @@ func wall_clicked(tile_pos: Vector2):
 	update_cell_tile(tile)
 		
 func update_cell_tile(tile_data: DigTileData):	
+	if tile_data.is_claimed:
+		tilemap.set_cell(0, tile_data.tile_pos, 0, Vector2(1, 1))
+		return
+	
 	if tile_data.is_destroyed():
 		tilemap.set_cell(0, tile_data.tile_pos, 0, Vector2(0, 1))
 	else:

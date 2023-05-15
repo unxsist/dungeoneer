@@ -14,8 +14,14 @@ var idle_timer = 0.0
 var digging = false
 var digging_tile: DigTileData = null
 
+var claiming = false
+var claiming_tile: DigTileData = null
+
 func is_digging():
 	return digging
+	
+func is_claiming():
+	return claiming
 	
 func start_digging(tile: DigTileData):
 	if digging: 
@@ -27,10 +33,26 @@ func start_digging(tile: DigTileData):
 	digging = true
 	print("Move to digging location")
 	
+func start_claiming(tile: DigTileData):
+	if claiming:
+		return
+		
+	claiming_tile = tile
+	target_position = tile.global_pos
+	navigation_agent.target_position = tile.global_pos
+	claiming = true
+	print("Move to claiming location")
+	
 func stop_digging():
 	digging = false
 	$AnimatedSprite2D.animation = "Idle"
 	digging_tile = null
+	navigation_agent.target_position = position
+
+func stop_claiming():
+	claiming = false
+	$AnimatedSprite2D.animation = "Idle"
+	claiming_tile = null
 	navigation_agent.target_position = position
 
 func _ready():
@@ -42,7 +64,7 @@ func _ready():
 
 func _process(delta):
 	# Check if the character has reached the target position
-	if position.distance_to(navigation_agent.get_final_position()) < 1 and not digging:
+	if position.distance_to(navigation_agent.get_final_position()) < 1 and not digging and not claiming:
 		# Increment the idle timer
 		idle_timer += delta
 		if idle_timer >= idle_time:
@@ -61,6 +83,11 @@ func _process(delta):
 		$AnimatedSprite2D.animation = "Digging"
 		if ($DigTimer.is_stopped()):
 			$DigTimer.start()
+	elif navigation_agent.is_navigation_finished() and claiming:
+		$AnimatedSprite2D.animation = "Claiming"
+		if ($ClaimTimer.is_stopped()):
+			$ClaimTimer.wait_time = randi_range(1, 5)
+			$ClaimTimer.start()
 	
 func _physics_process(delta):
 	if position.distance_to(navigation_agent.get_final_position()) > 1:
@@ -85,4 +112,8 @@ func _on_velocity_computed(safe_velocity: Vector2) -> void:
 
 func _on_dig_timer_timeout():
 	if digging and digging_tile != null:
-		DigCoordinator.do_damage_by_imp(digging_tile)
+		TileCoordinator.do_damage_by_imp(digging_tile)
+
+func _on_claim_timer_timeout():
+	if claiming and claiming_tile != null:
+		TileCoordinator.claim_tile(claiming_tile)

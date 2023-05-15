@@ -18,7 +18,7 @@ config/icon="res://icon.svg"
 [autoload]
 
 BeehaveGlobalMetrics="*res://addons/beehave/metrics/beehave_global_metrics.gd"
-DigCoordinator="*res://Scripts/DigCoordinator.gd"
+TileCoordinator="*res://Scripts/TileCoordinator.gd"
 
 [display]
 

@@ -1,12 +1,17 @@
-[gd_scene load_steps=6 format=3 uid="uid://brnf6lul3tg8v"]
+[gd_scene load_steps=7 format=3 uid="uid://brnf6lul3tg8v"]
 
 [ext_resource type="Texture2D" uid="uid://b3tpe7x0o3tvl" path="res://Sprites/sprites.png" id="1_4emaq"]
 [ext_resource type="Script" path="res://Tilemaps/CoreTileMap.gd" id="2_n2a53"]
 
-[sub_resource type="NavigationPolygon" id="NavigationPolygon_2nusx"]
-vertices = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+[sub_resource type="NavigationPolygon" id="NavigationPolygon_iqqr6"]
+vertices = PackedVector2Array(-12, -12, 12, -12, 12, 12, -12, 12)
 polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 3)])
-outlines = Array[PackedVector2Array]([PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)])
+outlines = Array[PackedVector2Array]([PackedVector2Array(-12, -12, 12, -12, 12, 12, -12, 12)])
+
+[sub_resource type="NavigationPolygon" id="NavigationPolygon_ma4mc"]
+vertices = PackedVector2Array(-12, -12, 12, -12, 12, 12, -12, 12)
+polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 3)])
+outlines = Array[PackedVector2Array]([PackedVector2Array(-12, -12, 12, -12, 12, 12, -12, 12)])
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_0jvlu"]
 texture = ExtResource("1_4emaq")
@@ -66,10 +71,11 @@ texture_region_size = Vector2i(32, 32)
 0:1/0 = 0
 0:1/0/physics_layer_0/linear_velocity = Vector2(0, 0)
 0:1/0/physics_layer_0/angular_velocity = 0.0
-0:1/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_2nusx")
+0:1/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_iqqr6")
 1:1/0 = 0
 1:1/0/physics_layer_0/linear_velocity = Vector2(0, 0)
 1:1/0/physics_layer_0/angular_velocity = 0.0
+1:1/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_ma4mc")
 
 [sub_resource type="TileSet" id="TileSet_2eft8"]
 tile_size = Vector2i(32, 32)
