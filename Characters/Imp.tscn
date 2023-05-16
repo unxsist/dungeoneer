@@ -1,7 +1,35 @@
-[gd_scene load_steps=11 format=3 uid="uid://dpmiqf4q5ufqn"]
+[gd_scene load_steps=15 format=3 uid="uid://dpmiqf4q5ufqn"]
 
 [ext_resource type="Script" path="res://Characters/Imp.gd" id="1_mmkv7"]
 [ext_resource type="Texture2D" uid="uid://b3tpe7x0o3tvl" path="res://Sprites/sprites.png" id="1_uhbns"]
+[ext_resource type="Texture2D" uid="uid://cpvk2k3ft78ml" path="res://addons/kenney_particle_pack/smoke_01.png" id="3_2ujyp"]
+
+[sub_resource type="Gradient" id="Gradient_53vd7"]
+interpolation_mode = 2
+offsets = PackedFloat32Array(0, 0.780069, 1)
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0.106438, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_nxyd8"]
+gradient = SubResource("Gradient_53vd7")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_m08pw"]
+emission_shape = 6
+emission_ring_axis = Vector3(0, 0, 1)
+emission_ring_height = 1.0
+emission_ring_radius = 20.0
+emission_ring_inner_radius = 0.0
+particle_flag_disable_z = true
+direction = Vector3(2.08165e-12, 2.08165e-12, 2.08165e-12)
+spread = 180.0
+gravity = Vector3(2.08165e-12, 2.08165e-12, 2.08165e-12)
+initial_velocity_min = 100.0
+initial_velocity_max = 500.0
+orbit_velocity_min = 0.0
+orbit_velocity_max = 0.0
+radial_accel_max = 2.08167e-15
+scale_min = 0.01
+scale_max = 0.03
+color_ramp = SubResource("GradientTexture1D_nxyd8")
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_4s0x1"]
 atlas = ExtResource("1_uhbns")
@@ -69,20 +97,33 @@ radius = 8.0
 [node name="Imp" type="CharacterBody2D"]
 script = ExtResource("1_mmkv7")
 
+[node name="ClaimParticle" type="GPUParticles2D" parent="."]
+rotation = 3.14159
+scale = Vector2(0.159999, 0.119999)
+emitting = false
+amount = 50
+process_material = SubResource("ParticleProcessMaterial_m08pw")
+texture = ExtResource("3_2ujyp")
+one_shot = true
+explosiveness = 1.0
+randomness = 1.0
+visibility_rect = Rect2(-50, -50, 100, 100)
+
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
 sprite_frames = SubResource("SpriteFrames_ipntf")
 animation = &"Claiming"
 autoplay = "Idle"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+scale = Vector2(0.600001, 0.600001)
 shape = SubResource("CircleShape2D_kj7sf")
 
 [node name="NavigationAgent2D" type="NavigationAgent2D" parent="."]
 path_desired_distance = 10.0
 target_desired_distance = 5.0
 avoidance_enabled = true
-radius = 5.0
-debug_enabled = true
+radius = 8.0
+max_speed = 250.0
 
 [node name="DigTimer" type="Timer" parent="."]
 

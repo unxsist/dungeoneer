@@ -62,7 +62,7 @@ func update_digging_assignments():
 		)
 		
 		for tile in unassigned_tiles:
-			if imp.get_closest_reachable_position(tile.global_pos).distance_to(tile.global_pos) < 35:			
+			if imp.get_closest_reachable_position(tile.global_pos).distance_to(tile.global_pos) < 25:			
 				if imp.is_claiming():
 					claim_assignments.erase(imp.claiming_tile)
 					imp.stop_claiming()
@@ -72,7 +72,7 @@ func update_digging_assignments():
 				return
 				
 func update_claiming_assignments():
-	var unclaimed_tiles = get_unclaimsded_tiles()	
+	var unclaimed_tiles = get_unclaimed_tiles()	
 	if unclaimed_tiles.size() == 0:
 		return
 	
