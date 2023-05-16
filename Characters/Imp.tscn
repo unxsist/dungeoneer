@@ -1,4 +1,4 @@
-[gd_scene load_steps=18 format=3 uid="uid://dpmiqf4q5ufqn"]
+[gd_scene load_steps=19 format=3 uid="uid://dpmiqf4q5ufqn"]
 
 [ext_resource type="Script" path="res://Characters/Imp.gd" id="1_mmkv7"]
 [ext_resource type="Texture2D" uid="uid://cpvk2k3ft78ml" path="res://addons/kenney_particle_pack/smoke_01.png" id="3_2ujyp"]
@@ -167,8 +167,8 @@ one_shot = true
 
 [node name="Claim" type="Sprite2D" parent="."]
 visible = false
-modulate = Color(1, 1, 1, 0.795165)
-position = Vector2(-0.25, -8.41253)
+modulate = Color(1, 1, 1, 0.999507)
+position = Vector2(-0.25, -9.99618)
 scale = Vector2(0.53125, 0.53125)
 texture = ExtResource("9_1kleo")
 
@@ -178,6 +178,11 @@ speed_scale = 1.5
 libraries = {
 "": SubResource("AnimationLibrary_vp0an")
 }
+
+[node name="SoundEffect" type="AudioStreamPlayer2D" parent="Claim"]
+position = Vector2(0.470588, 17.8732)
+scale = Vector2(1.88235, 1.88235)
+max_distance = 200.0
 
 [connection signal="timeout" from="DigTimer" to="." method="_on_dig_timer_timeout"]
 [connection signal="timeout" from="ClaimTimer" to="." method="_on_claim_timer_timeout"]

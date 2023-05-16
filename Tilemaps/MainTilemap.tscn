@@ -1,7 +1,8 @@
-[gd_scene load_steps=7 format=3 uid="uid://brnf6lul3tg8v"]
+[gd_scene load_steps=8 format=3 uid="uid://dgoogxvjm2c66"]
 
 [ext_resource type="Texture2D" uid="uid://b3tpe7x0o3tvl" path="res://Sprites/sprites.png" id="1_4emaq"]
 [ext_resource type="Script" path="res://Tilemaps/CoreTileMap.gd" id="2_n2a53"]
+[ext_resource type="Script" path="res://Scripts/SelectionCoordinator.gd" id="3_naslc"]
 
 [sub_resource type="NavigationPolygon" id="NavigationPolygon_iqqr6"]
 vertices = PackedVector2Array(-12, -12, 12, -12, 12, 12, -12, 12)
@@ -95,3 +96,6 @@ cell_quadrant_size = 32
 navigation_visibility_mode = 1
 format = 2
 script = ExtResource("2_n2a53")
+
+[node name="SelectionCoordinator" type="Node2D" parent="."]
+script = ExtResource("3_naslc")

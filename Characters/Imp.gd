@@ -127,4 +127,5 @@ func _on_dig_timer_timeout():
 func _on_claim_timer_timeout():
 	if claiming and claiming_tile != null:
 		$ClaimParticle.restart()
+		$Claim/SoundEffect.play()
 		TileCoordinator.claim_tile(claiming_tile)
