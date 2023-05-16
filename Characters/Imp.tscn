@@ -1,8 +1,13 @@
-[gd_scene load_steps=15 format=3 uid="uid://dpmiqf4q5ufqn"]
+[gd_scene load_steps=18 format=3 uid="uid://dpmiqf4q5ufqn"]
 
 [ext_resource type="Script" path="res://Characters/Imp.gd" id="1_mmkv7"]
-[ext_resource type="Texture2D" uid="uid://b3tpe7x0o3tvl" path="res://Sprites/sprites.png" id="1_uhbns"]
 [ext_resource type="Texture2D" uid="uid://cpvk2k3ft78ml" path="res://addons/kenney_particle_pack/smoke_01.png" id="3_2ujyp"]
+[ext_resource type="Texture2D" uid="uid://dtfp2ab07h4pj" path="res://Sprites/Characters/goblin_idle_anim_f0.png" id="4_ir53n"]
+[ext_resource type="Texture2D" uid="uid://bba5uc64sojhk" path="res://Sprites/Characters/goblin_idle_anim_f1.png" id="5_lnoq8"]
+[ext_resource type="Texture2D" uid="uid://ciws5dn27b3qg" path="res://Sprites/Characters/goblin_idle_anim_f2.png" id="6_4ted7"]
+[ext_resource type="Texture2D" uid="uid://kgcqyqrt2e6p" path="res://Sprites/Characters/goblin_idle_anim_f3.png" id="7_d6hxp"]
+[ext_resource type="Texture2D" uid="uid://co2mt8qqgpkt6" path="res://Sprites/Characters/weapon_throwing_axe.png" id="8_8b3m4"]
+[ext_resource type="Texture2D" uid="uid://c0dne5p6iohf" path="res://Sprites/claim_icon.png" id="9_1kleo"]
 
 [sub_resource type="Gradient" id="Gradient_53vd7"]
 interpolation_mode = 2
@@ -31,68 +36,82 @@ scale_min = 0.01
 scale_max = 0.03
 color_ramp = SubResource("GradientTexture1D_nxyd8")
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_4s0x1"]
-atlas = ExtResource("1_uhbns")
-region = Rect2(0, 64, 32, 32)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_q2a71"]
-atlas = ExtResource("1_uhbns")
-region = Rect2(64, 64, 32, 32)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_b2txl"]
-atlas = ExtResource("1_uhbns")
-region = Rect2(96, 64, 32, 32)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_47l40"]
-atlas = ExtResource("1_uhbns")
-region = Rect2(0, 64, 32, 32)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_oxfet"]
-atlas = ExtResource("1_uhbns")
-region = Rect2(32, 64, 32, 32)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_30tmw"]
-atlas = ExtResource("1_uhbns")
-region = Rect2(0, 64, 32, 32)
-
 [sub_resource type="SpriteFrames" id="SpriteFrames_ipntf"]
 animations = [{
 "frames": [{
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_4s0x1")
+"texture": ExtResource("4_ir53n")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_q2a71")
+"texture": ExtResource("5_lnoq8")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_b2txl")
-}],
-"loop": true,
-"name": &"Claiming",
-"speed": 5.0
-}, {
-"frames": [{
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_47l40")
+"texture": ExtResource("6_4ted7")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_oxfet")
-}],
-"loop": true,
-"name": &"Digging",
-"speed": 5.0
-}, {
-"frames": [{
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_30tmw")
+"texture": ExtResource("7_d6hxp")
 }],
 "loop": true,
 "name": &"Idle",
-"speed": 5.0
+"speed": 10.0
 }]
 
+[sub_resource type="Animation" id="Animation_lxbf1"]
+resource_name = "Dig"
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(0.353553, 0.287175),
+"update": 0,
+"values": [-0.668461, 1.6057]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_j2cpw"]
+_data = {
+"Dig": SubResource("Animation_lxbf1")
+}
+
 [sub_resource type="CircleShape2D" id="CircleShape2D_kj7sf"]
-radius = 8.0
+radius = 6.66666
+
+[sub_resource type="Animation" id="Animation_dyqnn"]
+resource_name = "Claim"
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(0.35, 0.35),
+"update": 0,
+"values": [Vector2(-0.25, -2.25), Vector2(-0.25, -10)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(0.35, 0.35),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_vp0an"]
+_data = {
+"Claim": SubResource("Animation_dyqnn")
+}
 
 [node name="Imp" type="CharacterBody2D"]
 script = ExtResource("1_mmkv7")
@@ -110,9 +129,24 @@ randomness = 1.0
 visibility_rect = Rect2(-50, -50, 100, 100)
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+position = Vector2(-1, -4)
 sprite_frames = SubResource("SpriteFrames_ipntf")
-animation = &"Claiming"
+animation = &"Idle"
 autoplay = "Idle"
+
+[node name="Shovel" type="Sprite2D" parent="."]
+visible = false
+position = Vector2(4.89464, -0.97295)
+rotation = -0.668461
+scale = Vector2(0.643609, 0.643609)
+texture = ExtResource("8_8b3m4")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Shovel"]
+autoplay = "Dig"
+speed_scale = 3.0
+libraries = {
+"": SubResource("AnimationLibrary_j2cpw")
+}
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
 scale = Vector2(0.600001, 0.600001)
@@ -122,7 +156,7 @@ shape = SubResource("CircleShape2D_kj7sf")
 path_desired_distance = 10.0
 target_desired_distance = 5.0
 avoidance_enabled = true
-radius = 8.0
+radius = 5.0
 max_speed = 250.0
 
 [node name="DigTimer" type="Timer" parent="."]
@@ -130,6 +164,20 @@ max_speed = 250.0
 [node name="ClaimTimer" type="Timer" parent="."]
 wait_time = 5.0
 one_shot = true
+
+[node name="Claim" type="Sprite2D" parent="."]
+visible = false
+modulate = Color(1, 1, 1, 0.795165)
+position = Vector2(-0.25, -8.41253)
+scale = Vector2(0.53125, 0.53125)
+texture = ExtResource("9_1kleo")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Claim"]
+autoplay = "Claim"
+speed_scale = 1.5
+libraries = {
+"": SubResource("AnimationLibrary_vp0an")
+}
 
 [connection signal="timeout" from="DigTimer" to="." method="_on_dig_timer_timeout"]
 [connection signal="timeout" from="ClaimTimer" to="." method="_on_claim_timer_timeout"]

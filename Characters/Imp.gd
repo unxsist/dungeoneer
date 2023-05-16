@@ -45,13 +45,15 @@ func start_claiming(tile: DigTileData):
 	
 func stop_digging():
 	digging = false
-	$AnimatedSprite2D.animation = "Idle"
+	$AnimatedSprite2D.play("Idle")
+	$Shovel.visible = false
 	digging_tile = null
 	navigation_agent.target_position = position
 
 func stop_claiming():
 	claiming = false
-	$AnimatedSprite2D.animation = "Idle"
+	$AnimatedSprite2D.play("Idle")
+	$Claim.visible = false
 	claiming_tile = null
 	navigation_agent.target_position = position
 
@@ -80,11 +82,18 @@ func _process(delta):
 			target_position = initial_position + random_offset
 			navigation_agent.target_position = target_position
 	elif navigation_agent.is_navigation_finished() and digging:
-		$AnimatedSprite2D.animation = "Digging"
+#		$AnimatedSprite2D.animation = "Digging"
+		if not $Shovel.visible:
+			$Shovel/AnimationPlayer.seek(randf_range(.1, .5))
+			$Shovel.visible = true
+			$AnimatedSprite2D.pause()		
+			$AnimatedSprite2D.frame = 0
 		if ($DigTimer.is_stopped()):
 			$DigTimer.start()
 	elif navigation_agent.is_navigation_finished() and claiming:
-		$AnimatedSprite2D.animation = "Claiming"
+		if not $Claim.visible:
+			$Claim/AnimationPlayer.seek(randf_range(.1, .5))
+			$Claim.visible = true
 		if ($ClaimTimer.is_stopped()):
 			$ClaimTimer.wait_time = randi_range(1, 5)
 			$ClaimTimer.start()
@@ -108,6 +117,7 @@ func get_closest_reachable_position(location: Vector2) -> Vector2:
 
 func _on_velocity_computed(safe_velocity: Vector2) -> void:
 	velocity = safe_velocity
+	$AnimatedSprite2D.flip_h = velocity.x < 0
 	move_and_slide()
 
 func _on_dig_timer_timeout():

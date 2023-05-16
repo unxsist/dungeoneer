@@ -86,7 +86,7 @@ func update_claiming_assignments():
 		)
 		
 		for tile in unclaimed_tiles:
-			if imp.get_closest_reachable_position(tile.global_pos).distance_to(tile.global_pos) < 35:			
+			if imp.get_closest_reachable_position(tile.global_pos).distance_to(tile.global_pos) < 5:			
 				imp.start_claiming(tile)
 				claim_assignments[tile] = imp
 				return
