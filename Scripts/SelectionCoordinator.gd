@@ -17,8 +17,13 @@ func set_tilemap(map: TileMap):
 
 func start_dragging(tile_pos: Vector2):
 	drag_start_tile_pos = tile_pos
-	drag_start = tilemap.map_to_local(tile_pos)
-	drag_start = Vector2(drag_start.x - 16, drag_start.y - 16)
+	drag_end_tile_pos = tile_pos
+	
+	var coords = tilemap.map_to_local(tile_pos)
+	
+	drag_start = Vector2(coords.x - 16, coords.y - 16)
+	drag_end = Vector2(coords.x - 16, coords.y - 16)
+	
 	is_dragging = true
 	
 func update_dragging(tile_pos: Vector2):
@@ -31,16 +36,21 @@ func update_dragging(tile_pos: Vector2):
 func stop_dragging():
 	is_dragging = false
 	
+	if drag_start_tile_pos == drag_end_tile_pos:
+		emit_signal("selection_created", [drag_start_tile_pos] as Array[Vector2])
+		return
+	
 	if drag_end_tile_pos < drag_start_tile_pos:
 		var orig_drag_end = drag_end_tile_pos
 		drag_end_tile_pos = drag_start_tile_pos
 		drag_start_tile_pos = orig_drag_end
 
 	var tiles: Array[Vector2] = []
-	for x in range(drag_start_tile_pos.x, drag_end_tile_pos.x, 1):
-		for y in range(drag_start_tile_pos.y, drag_end_tile_pos.y, 1):
+	for x in range(drag_start_tile_pos.x, drag_end_tile_pos.x + 1, 1):
+		for y in range(drag_start_tile_pos.y, drag_end_tile_pos.y + 1, 1):
 			tiles.push_back(Vector2(x, y))
 			
+	print(tiles)
 	emit_signal("selection_created", tiles)
 	
 	queue_redraw()

@@ -105,7 +105,7 @@ func _physics_process(delta):
 		var direction = position.direction_to(navigation_agent.get_next_path_position())
 		velocity = direction * move_speed
 		navigation_agent.set_velocity(velocity)
-#		move_and_slide()	
+#		move_and_slide()
 		
 func get_closest_reachable_position(location: Vector2) -> Vector2:
 	var current_target = navigation_agent.target_position
@@ -117,7 +117,7 @@ func get_closest_reachable_position(location: Vector2) -> Vector2:
 
 func _on_velocity_computed(safe_velocity: Vector2) -> void:
 	velocity = safe_velocity
-	$AnimatedSprite2D.flip_h = velocity.x < 0
+	self.transform.x = Vector2(-1, 0) if velocity.x < 0 else Vector2(1, 0)
 	move_and_slide()
 
 func _on_dig_timer_timeout():

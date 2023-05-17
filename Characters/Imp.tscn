@@ -167,8 +167,8 @@ one_shot = true
 
 [node name="Claim" type="Sprite2D" parent="."]
 visible = false
-modulate = Color(1, 1, 1, 0.999507)
-position = Vector2(-0.25, -9.99618)
+modulate = Color(1, 1, 1, 0.999679)
+position = Vector2(-0.25, -9.99752)
 scale = Vector2(0.53125, 0.53125)
 texture = ExtResource("9_1kleo")
 
