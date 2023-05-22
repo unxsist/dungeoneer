@@ -1,0 +1,4 @@
+[gd_scene format=3 uid="uid://c1yoai3fvktjs"]
+
+[node name="GlobalLightModulator" type="CanvasModulate"]
+color = Color(0.270588, 0.168627, 0.0862745, 1)
