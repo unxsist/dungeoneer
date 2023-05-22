@@ -176,9 +176,16 @@ func update_cell_tile(tile_data: DigTileData):
 		tilemap.set_cell(0, tile_data.tile_pos, 0, Vector2(1, 1))
 		return
 	
+	if marked_tiles.has(tile_data):
+		tilemap.set_cell(2, tile_data.tile_pos, 1, Vector2(7, 4), 1)
+	else:
+		tilemap.set_cell(2, tile_data.tile_pos, 1, Vector2(-1, -1))
+	
 	if tile_data.is_destroyed():
 		tilemap.set_cell(0, tile_data.tile_pos, 0, Vector2(0, 1))
-	else:
-		var tile_index = Vector2((4 if marked_tiles.has(tile_data) else 0) + tile_data.damage, 0)
-		tilemap.set_cell(0, tile_data.tile_pos, 0, tile_index)
+		tilemap.set_cell(1, tile_data.tile_pos, 1, Vector2(-1, -1))
+		tilemap.set_cells_terrain_connect(0, [tile_data.tile_pos], 0, 1)
+	elif tile_data.damage > 0:
+		var damage_tile_index = Vector2(4 + tile_data.damage - 1, 5)
+		tilemap.set_cell(1, tile_data.tile_pos, 1, damage_tile_index)
 	

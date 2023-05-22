@@ -18,6 +18,7 @@ func set_tilemap(map: TileMap):
 func start_dragging(tile_pos: Vector2):
 	drag_start_tile_pos = tile_pos
 	drag_end_tile_pos = tile_pos
+	print("start dragging at", drag_start_tile_pos, drag_end_tile_pos)
 	
 	var coords = tilemap.map_to_local(tile_pos)
 	
@@ -50,7 +51,6 @@ func stop_dragging():
 		for y in range(drag_start_tile_pos.y, drag_end_tile_pos.y + 1, 1):
 			tiles.push_back(Vector2(x, y))
 			
-	print(tiles)
 	emit_signal("selection_created", tiles)
 	
 	queue_redraw()
