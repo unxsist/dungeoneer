@@ -44,5 +44,7 @@ frame_progress = 0.122493
 [node name="PointLight2D" type="PointLight2D" parent="."]
 energy = 0.5
 shadow_enabled = true
+shadow_filter = 1
+shadow_filter_smooth = 5.0
 texture = ExtResource("7_vlw7c")
 texture_scale = 0.5

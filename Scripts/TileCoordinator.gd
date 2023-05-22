@@ -185,6 +185,7 @@ func update_cell_tile(tile_data: DigTileData):
 		tilemap.set_cell(0, tile_data.tile_pos, 0, Vector2(0, 1))
 		tilemap.set_cell(1, tile_data.tile_pos, 1, Vector2(-1, -1))
 		tilemap.set_cells_terrain_connect(0, [tile_data.tile_pos], 0, 1)
+		TorchPlacement.place_torch(tile_data.global_pos)
 	elif tile_data.damage > 0:
 		var damage_tile_index = Vector2(4 + tile_data.damage - 1, 5)
 		tilemap.set_cell(1, tile_data.tile_pos, 1, damage_tile_index)

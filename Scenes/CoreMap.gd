@@ -4,6 +4,8 @@ func _ready():
 	TileCoordinator.reset()
 	TileCoordinator.set_tilemap($MainTilemap)
 	TileCoordinator.set_imps(get_imps())
+	TorchPlacement.reset()
+	TorchPlacement.set_scene(self)
 	
 func get_imps() -> Array[Imp]:
 	var imps: Array[Imp] = []
