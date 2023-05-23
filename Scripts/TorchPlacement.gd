@@ -18,4 +18,3 @@ func spawn_torch(position: Vector2):
 	var torch = preload("res://Objects/Torch.tscn").instantiate()
 	torch.position = position
 	scene.get_node("Torches").add_child(torch)
-#	torch.add_to_group("Torches") # Add the torch to the "Torches" group
