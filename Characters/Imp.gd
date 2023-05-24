@@ -16,6 +16,8 @@ var digging_tile: DigTileData = null
 
 var claiming = false
 var claiming_tile: DigTileData = null
+@export var min_claim_duration: float = .1
+@export var max_claim_duration: float = 5
 
 func is_digging():
 	return digging
@@ -95,7 +97,7 @@ func _process(delta):
 			$Claim/AnimationPlayer.seek(randf_range(.1, .5))
 			$Claim.visible = true
 		if ($ClaimTimer.is_stopped()):
-			$ClaimTimer.wait_time = randi_range(1, 5)
+			$ClaimTimer.wait_time = randf_range(min_claim_duration, max_claim_duration)
 			$ClaimTimer.start()
 	
 func _physics_process(delta):

@@ -174,6 +174,7 @@ func wall_clicked(tile_pos: Vector2):
 func update_cell_tile(tile_data: DigTileData):	
 	if tile_data.is_claimed:
 		tilemap.set_cell(0, tile_data.tile_pos, 0, Vector2(1, 1))
+		TorchPlacement.place_torch(tile_data.tile_pos)		
 		return
 	
 	if marked_tiles.has(tile_data):
@@ -185,7 +186,7 @@ func update_cell_tile(tile_data: DigTileData):
 		tilemap.set_cell(0, tile_data.tile_pos, 0, Vector2(0, 1))
 		tilemap.set_cell(1, tile_data.tile_pos, 1, Vector2(-1, -1))
 		tilemap.set_cells_terrain_connect(0, [tile_data.tile_pos], 0, 1)
-		TorchPlacement.place_torch(tile_data.global_pos)
+		TorchPlacement.destroy_torch(tile_data.tile_pos)
 	elif tile_data.damage > 0:
 		var damage_tile_index = Vector2(4 + tile_data.damage - 1, 5)
 		tilemap.set_cell(1, tile_data.tile_pos, 1, damage_tile_index)

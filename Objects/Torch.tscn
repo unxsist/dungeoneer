@@ -1,12 +1,14 @@
-[gd_scene load_steps=9 format=3 uid="uid://uxlj5onynv8"]
+[gd_scene load_steps=11 format=3 uid="uid://uxlj5onynv8"]
 
 [ext_resource type="Texture2D" uid="uid://d03k0l2xarx7y" path="res://Sprites/Objects/Torch/torch_anim_f0.png" id="1_decyp"]
+[ext_resource type="Script" path="res://Objects/Torch.gd" id="1_vxlvx"]
 [ext_resource type="Texture2D" uid="uid://cq8xpbnlonf5a" path="res://Sprites/Objects/Torch/torch_anim_f1.png" id="2_wypcp"]
 [ext_resource type="Texture2D" uid="uid://kx3l5kdbgxah" path="res://Sprites/Objects/Torch/torch_anim_f2.png" id="3_5nh2i"]
 [ext_resource type="Texture2D" uid="uid://dqwwie7pvb237" path="res://Sprites/Objects/Torch/torch_anim_f3.png" id="4_oa5km"]
 [ext_resource type="Texture2D" uid="uid://bbdfx63aa1gfy" path="res://Sprites/Objects/Torch/torch_anim_f4.png" id="5_elhan"]
 [ext_resource type="Texture2D" uid="uid://bmf6s7r0yiqt" path="res://Sprites/Objects/Torch/torch_anim_f5.png" id="6_oeo7f"]
 [ext_resource type="Texture2D" uid="uid://domgrgktepitq" path="res://Assets/Light/texture.png" id="7_vlw7c"]
+[ext_resource type="Script" path="res://Objects/SmoothShimmeringTorchLight.gd" id="9_8li37"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_nkc87"]
 animations = [{
@@ -35,6 +37,7 @@ animations = [{
 }]
 
 [node name="Torch" type="Node2D"]
+script = ExtResource("1_vxlvx")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
 sprite_frames = SubResource("SpriteFrames_nkc87")
@@ -42,9 +45,11 @@ autoplay = "default"
 frame_progress = 0.122493
 
 [node name="PointLight2D" type="PointLight2D" parent="."]
+visible = false
 energy = 0.5
 shadow_enabled = true
 shadow_filter = 1
 shadow_filter_smooth = 5.0
 texture = ExtResource("7_vlw7c")
 texture_scale = 0.5
+script = ExtResource("9_8li37")
