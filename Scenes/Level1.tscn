@@ -39,6 +39,5 @@ max_claim_duration = 0.2
 
 [node name="GlobalLightModulator" parent="." instance=ExtResource("6_tpof2")]
 visible = false
-color = Color(0.270588, 0.168627, 0.0862745, 1)
 
 [node name="Torches" type="Node" parent="."]
