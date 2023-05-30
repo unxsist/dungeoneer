@@ -18,3 +18,5 @@ func _process(delta):
 		self.energy = min(self.energy + speed, target_energy)
 	else:
 		self.energy = max(self.energy - speed, target_energy)
+
+

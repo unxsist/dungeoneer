@@ -9,8 +9,8 @@ func reset():
 	self.torches.clear()
 	self.scene = null
 	
-func set_scene(scene: Node2D):
-	self.scene = scene
+func set_scene(currentScene: Node2D):
+	self.scene = currentScene
 	self.initialize_torches()
 	
 func initialize_torches():

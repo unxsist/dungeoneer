@@ -9,7 +9,7 @@ var claim_assignments = {}
 var tilemap: TileMap = null
 var imps: Array[Imp] = []
 
-func _process(delta):
+func _process(_delta):
 	update_digging_assignments()
 	update_claiming_assignments()
 	
@@ -171,23 +171,23 @@ func wall_clicked(tile_pos: Vector2):
 		
 	update_cell_tile(tile)
 		
-func update_cell_tile(tile_data: DigTileData):	
-	if tile_data.is_claimed:
-		tilemap.set_cell(0, tile_data.tile_pos, 0, Vector2(1, 1))
-		TorchPlacement.place_torch(tile_data.tile_pos)		
+func update_cell_tile(dig_tile_data: DigTileData):	
+	if dig_tile_data.is_claimed:
+		tilemap.set_cell(0, dig_tile_data.tile_pos, 0, Vector2(1, 1))
+		TorchPlacement.place_torch(dig_tile_data.tile_pos)		
 		return
 	
-	if marked_tiles.has(tile_data):
-		tilemap.set_cell(2, tile_data.tile_pos, 1, Vector2(7, 4), 1)
+	if marked_tiles.has(dig_tile_data):
+		tilemap.set_cell(2, dig_tile_data.tile_pos, 1, Vector2(7, 4), 1)
 	else:
-		tilemap.set_cell(2, tile_data.tile_pos, 1, Vector2(-1, -1))
+		tilemap.set_cell(2, dig_tile_data.tile_pos, 1, Vector2(-1, -1))
 	
-	if tile_data.is_destroyed():
-		tilemap.set_cell(0, tile_data.tile_pos, 0, Vector2(0, 1))
-		tilemap.set_cell(1, tile_data.tile_pos, 1, Vector2(-1, -1))
-		tilemap.set_cells_terrain_connect(0, [tile_data.tile_pos], 0, 1)
-		TorchPlacement.destroy_torch(tile_data.tile_pos)
-	elif tile_data.damage > 0:
-		var damage_tile_index = Vector2(4 + tile_data.damage - 1, 5)
-		tilemap.set_cell(1, tile_data.tile_pos, 1, damage_tile_index)
+	if dig_tile_data.is_destroyed():
+		tilemap.set_cell(0, dig_tile_data.tile_pos, 0, Vector2(0, 1))
+		tilemap.set_cell(1, dig_tile_data.tile_pos, 1, Vector2(-1, -1))
+		tilemap.set_cells_terrain_connect(0, [dig_tile_data.tile_pos], 0, 1)
+		TorchPlacement.destroy_torch(dig_tile_data.tile_pos)
+	elif dig_tile_data.damage > 0:
+		var damage_tile_index = Vector2(4 + dig_tile_data.damage - 1, 5)
+		tilemap.set_cell(1, dig_tile_data.tile_pos, 1, damage_tile_index)
 	
