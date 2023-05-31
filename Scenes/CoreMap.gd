@@ -4,6 +4,8 @@ func _ready():
 	TileCoordinator.reset()
 	TileCoordinator.set_tilemap($MainTilemap)
 	TileCoordinator.set_imps(get_imps())
+	GoldCoordinator.reset()
+	GoldCoordinator.set_tilemap($MainTilemap)
 	TorchPlacement.reset()
 	TorchPlacement.set_scene(self)
 	

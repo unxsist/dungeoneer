@@ -38,12 +38,22 @@ func collect_tile_data():
 	for tile_pos in claimed_cells:
 		var tile = create_tile_data(tile_pos)
 		tile.is_claimed = true
+		
+	var gold_cells = tilemap.get_used_cells_by_id(0, 1, Vector2(7, 5))
+	
+	for tile_pos in gold_cells:
+		create_tile_data(tile_pos)
 	
 func create_tile_data(tile_pos: Vector2) -> DigTileData:
 	var data = DigTileData.new()
 	data.tile_pos = tile_pos
 	data.global_pos = tilemap.map_to_local(tile_pos)
 	data.max_damage = tilemap.get_cell_tile_data(0, tile_pos).get_custom_data("HEALTH")
+	
+	if tilemap.get_cell_tile_data(0, tile_pos).get_custom_data("IS_GOLD"):
+		data.current_gold = randi_range(16000, 32000)
+		data.max_gold = data.current_gold
+	
 	tile_data[tile_pos] = data
 	return data
 
@@ -90,9 +100,29 @@ func update_claiming_assignments():
 				imp.start_claiming(tile)
 				claim_assignments[tile] = imp
 				return
+
+func drop_gold_for_imp(tile: DigTileData, requested_drop: int) -> int:
+	if not imp_can_grab_gold(tile):
+		return 0
 		
+	if tile.current_gold >= requested_drop:
+		tile.current_gold -= requested_drop
+		return requested_drop
+	else:
+		var gold_left = tile.current_gold
+		tile.current_gold = 0
+		return gold_left
+		
+func imp_can_grab_gold(tile: DigTileData):
+	var imp = assignments[tile] as Imp
+	
+	return imp.position.distance_to(tile.global_pos) < 35
+	
 func do_damage_by_imp(tile: DigTileData) -> void:
 	if not can_do_damage_by_imp(tile):
+		return		
+	
+	if tile.current_gold > 0:
 		return
 	
 	tile.damage += 1
@@ -109,7 +139,11 @@ func can_do_damage_by_imp(tile: DigTileData):
 	var imp = assignments[tile] as Imp
 	
 	return imp.position.distance_to(tile.global_pos) < 35
-	
+
+func cancel_assignment(tile: DigTileData) -> void:
+	assignments[tile].stop_digging()
+	assignments.erase(tile)
+
 func claim_tile(tile: DigTileData) -> void:
 	if not can_claim_tile_by_imp(tile):
 		return
@@ -139,7 +173,7 @@ func get_unclaimed_tiles() -> Array:
 	
 func get_available_imps_for_digging() -> Array[Imp]:
 	return imps.filter(func(imp: Imp):
-		return not imp.is_digging()
+		return imp.can_dig() and not imp.is_digging()
 	)
 	
 func get_available_imps_for_claiming() -> Array[Imp]:

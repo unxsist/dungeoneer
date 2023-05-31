@@ -1,4 +1,4 @@
-[gd_scene load_steps=58 format=3 uid="uid://22wjls68o4qm"]
+[gd_scene load_steps=62 format=3 uid="uid://22wjls68o4qm"]
 
 [ext_resource type="Texture2D" uid="uid://dp2yt07iof0cj" path="res://Sprites/dungeon_v1.png" id="1_bxqw2"]
 [ext_resource type="Texture2D" uid="uid://b3tpe7x0o3tvl" path="res://Sprites/sprites.png" id="1_weyg5"]
@@ -10,10 +10,30 @@ vertices = PackedVector2Array(-12, -12, 12, -12, 12, 12, -12, 12)
 polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 3)])
 outlines = Array[PackedVector2Array]([PackedVector2Array(-12, -12, 12, -12, 12, 12, -12, 12)])
 
-[sub_resource type="NavigationPolygon" id="NavigationPolygon_hqqo4"]
+[sub_resource type="NavigationPolygon" id="NavigationPolygon_2x45a"]
 vertices = PackedVector2Array(12, -12, 12, 12, -12, 12, -12, -12)
 polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 3)])
 outlines = Array[PackedVector2Array]([PackedVector2Array(12, -12, 12, 12, -12, 12, -12, -12)])
+
+[sub_resource type="NavigationPolygon" id="NavigationPolygon_g3505"]
+vertices = PackedVector2Array(-12, -12, 11, -12, 11, 12, -12, 12)
+polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 3)])
+outlines = Array[PackedVector2Array]([PackedVector2Array(-12, -12, 11, -12, 11, 12, -12, 12)])
+
+[sub_resource type="NavigationPolygon" id="NavigationPolygon_agq5w"]
+vertices = PackedVector2Array(-12, -12, 11, -12, 11, 12, -12, 12)
+polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 3)])
+outlines = Array[PackedVector2Array]([PackedVector2Array(-12, -12, 11, -12, 11, 12, -12, 12)])
+
+[sub_resource type="NavigationPolygon" id="NavigationPolygon_ew67h"]
+vertices = PackedVector2Array(-12, -12, 11, -12, 11, 12, -12, 12)
+polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 3)])
+outlines = Array[PackedVector2Array]([PackedVector2Array(-12, -12, 11, -12, 11, 12, -12, 12)])
+
+[sub_resource type="NavigationPolygon" id="NavigationPolygon_c8haw"]
+vertices = PackedVector2Array(-12, -12, 11, -12, 11, 12, -12, 12)
+polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 3)])
+outlines = Array[PackedVector2Array]([PackedVector2Array(-12, -12, 11, -12, 11, 12, -12, 12)])
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_bgc2c"]
 texture = ExtResource("1_weyg5")
@@ -61,7 +81,7 @@ texture_region_size = Vector2i(32, 32)
 1:1/0/terrains_peering_bit/bottom_left_corner = 2
 1:1/0/terrains_peering_bit/top_left_corner = 2
 1:1/0/terrains_peering_bit/top_right_corner = 2
-1:1/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_hqqo4")
+1:1/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_2x45a")
 0:2/0 = 0
 0:2/0/physics_layer_0/linear_velocity = Vector2(0, 0)
 0:2/0/physics_layer_0/angular_velocity = 0.0
@@ -74,6 +94,22 @@ texture_region_size = Vector2i(32, 32)
 3:2/0 = 0
 3:2/0/physics_layer_0/linear_velocity = Vector2(0, 0)
 3:2/0/physics_layer_0/angular_velocity = 0.0
+2:1/0 = 0
+2:1/0/physics_layer_0/linear_velocity = Vector2(0, 0)
+2:1/0/physics_layer_0/angular_velocity = 0.0
+2:1/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_g3505")
+3:1/0 = 0
+3:1/0/physics_layer_0/linear_velocity = Vector2(0, 0)
+3:1/0/physics_layer_0/angular_velocity = 0.0
+3:1/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_agq5w")
+4:1/0 = 0
+4:1/0/physics_layer_0/linear_velocity = Vector2(0, 0)
+4:1/0/physics_layer_0/angular_velocity = 0.0
+4:1/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_ew67h")
+5:1/0 = 0
+5:1/0/physics_layer_0/linear_velocity = Vector2(0, 0)
+5:1/0/physics_layer_0/angular_velocity = 0.0
+5:1/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_c8haw")
 
 [sub_resource type="OccluderPolygon2D" id="OccluderPolygon2D_mabe3"]
 polygon = PackedVector2Array(-14, -7, -15, -7, -15, -13, -11, -13, -11, -14, -4, -14, -4, -13, 6, -13, 6, -14, 13, -14, 13, -13, 16, -13, 16, 16, -14, 16)
@@ -878,6 +914,19 @@ texture_region_size = Vector2i(32, 32)
 7:4/1/modulate = Color(1, 1, 1, 0.396078)
 7:4/1/physics_layer_0/linear_velocity = Vector2(0, 0)
 7:4/1/physics_layer_0/angular_velocity = 0.0
+7:5/0 = 0
+7:5/0/physics_layer_0/linear_velocity = Vector2(0, 0)
+7:5/0/physics_layer_0/angular_velocity = 0.0
+7:5/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -16, 16, -16, 16, 16, -16, 16)
+7:5/0/custom_data_0 = true
+7:5/0/custom_data_2 = 4
+7:5/0/custom_data_4 = true
+8:5/0 = 0
+8:5/0/physics_layer_0/linear_velocity = Vector2(0, 0)
+8:5/0/physics_layer_0/angular_velocity = 0.0
+8:5/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -16, 16, -16, 16, 16, -16, 16)
+8:5/0/custom_data_0 = true
+8:5/0/custom_data_2 = 4
 
 [sub_resource type="TileSet" id="TileSet_pqtoc"]
 tile_size = Vector2i(32, 32)
@@ -899,6 +948,8 @@ custom_data_layer_2/name = "HEALTH"
 custom_data_layer_2/type = 2
 custom_data_layer_3/name = "SUPPORTS_TORCH"
 custom_data_layer_3/type = 1
+custom_data_layer_4/name = "IS_GOLD"
+custom_data_layer_4/type = 1
 sources/1 = SubResource("TileSetAtlasSource_htfse")
 sources/0 = SubResource("TileSetAtlasSource_bgc2c")
 
