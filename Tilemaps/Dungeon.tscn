@@ -1,7 +1,8 @@
-[gd_scene load_steps=62 format=3 uid="uid://22wjls68o4qm"]
+[gd_scene load_steps=64 format=3 uid="uid://22wjls68o4qm"]
 
 [ext_resource type="Texture2D" uid="uid://dp2yt07iof0cj" path="res://Sprites/dungeon_v1.png" id="1_bxqw2"]
 [ext_resource type="Texture2D" uid="uid://b3tpe7x0o3tvl" path="res://Sprites/sprites.png" id="1_weyg5"]
+[ext_resource type="Shader" path="res://Shaders/GoldTiles.gdshader" id="2_ee02b"]
 [ext_resource type="Script" path="res://Tilemaps/CoreTileMap.gd" id="2_siyyr"]
 [ext_resource type="Script" path="res://Scripts/SelectionCoordinator.gd" id="3_22q74"]
 
@@ -233,6 +234,9 @@ polygon = PackedVector2Array(-16, -13, -14, -13, -14, -16, 14, -16, 14, -13, 16,
 
 [sub_resource type="OccluderPolygon2D" id="OccluderPolygon2D_wmi8f"]
 polygon = PackedVector2Array(-16, -13, -13, -13, -13, -14, -6, -14, -6, -13, 3, -13, 3, -14, 10, -14, 10, -13, 16, -13, 16, -2, 11, -2, 11, -3, 2, -3, 2, -2, -5, -2, -5, -3, -14, -3, -14, -2, -16, -2)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_hywuk"]
+shader = ExtResource("2_ee02b")
 
 [sub_resource type="OccluderPolygon2D" id="OccluderPolygon2D_8mbr7"]
 polygon = PackedVector2Array(-14, -16, 16, -16, 16, 1, 14, 1, 14, 16, -14, 16)
@@ -915,6 +919,7 @@ texture_region_size = Vector2i(32, 32)
 7:4/1/physics_layer_0/linear_velocity = Vector2(0, 0)
 7:4/1/physics_layer_0/angular_velocity = 0.0
 7:5/0 = 0
+7:5/0/material = SubResource("ShaderMaterial_hywuk")
 7:5/0/physics_layer_0/linear_velocity = Vector2(0, 0)
 7:5/0/physics_layer_0/angular_velocity = 0.0
 7:5/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -16, 16, -16, 16, 16, -16, 16)

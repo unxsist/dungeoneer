@@ -12,7 +12,7 @@ var target_position
 var idle_timer = 0.0
 
 var depositing = false
-var deposit_tile: TreasuryTileData = null
+var deposit_gold: Gold = null
 
 var digging = false
 var digging_tile: DigTileData = null
@@ -34,19 +34,19 @@ func is_digging():
 func is_claiming():
 	return claiming
 	
-func start_gold_deposit(tile: TreasuryTileData):
+func start_gold_deposit(gold: Gold):
 	if depositing:
 		return
 		
-	deposit_tile = tile
-	target_position = tile.global_pos
-	navigation_agent.target_position = tile.global_pos
+	deposit_gold = gold
+	target_position = gold.global_position
+	navigation_agent.target_position = gold.global_position
 	depositing = true	
 	print("Move to deposit location")	
 	
 func stop_gold_deposit():
 	depositing = false
-	deposit_tile = null
+	deposit_gold = null
 	navigation_agent.target_position = position
 	
 func start_digging(tile: DigTileData):
@@ -92,8 +92,8 @@ func _ready():
 
 func _process(delta):
 	if gold_carrying > 0 and not digging and not claiming and not depositing:
-		if GoldCoordinator.get_available_treasury_tile_for_deposit(gold_carrying) != null:
-			start_gold_deposit(GoldCoordinator.get_available_treasury_tile_for_deposit(gold_carrying))
+		if GoldCoordinator.get_gold_node_for_deposit(gold_carrying) != null:
+			start_gold_deposit(GoldCoordinator.get_gold_node_for_deposit(gold_carrying))
 	# Check if the character has reached the target position
 	elif position.distance_to(navigation_agent.get_final_position()) < 1 and not digging and not claiming and not depositing:
 		# Increment the idle timer
@@ -130,7 +130,7 @@ func _process(delta):
 			$ClaimTimer.wait_time = randf_range(min_claim_duration, max_claim_duration)
 			$ClaimTimer.start()
 	elif navigation_agent.is_navigation_finished() and depositing:
-		GoldCoordinator.deposit_gold(deposit_tile, gold_carrying)
+		GoldCoordinator.deposit_gold(deposit_gold, gold_carrying)
 		gold_carrying = 0
 		stop_gold_deposit()
 	

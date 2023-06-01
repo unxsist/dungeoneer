@@ -122,10 +122,12 @@ func do_damage_by_imp(tile: DigTileData) -> void:
 	if not can_do_damage_by_imp(tile):
 		return		
 	
-	if tile.current_gold > 0:
-		return
-	
-	tile.damage += 1
+#	if tile.current_gold > 0:
+#		return
+	if (tile.max_gold):
+		tile.damage = absi((roundi(tile.current_gold / tile.max_gold * 100) / 25) - tile.max_damage)
+	else: 
+		tile.damage += 1
 
 	if tile.is_destroyed():
 		marked_tiles.erase(tile)

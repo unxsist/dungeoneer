@@ -1,0 +1,69 @@
+[gd_scene load_steps=10 format=3 uid="uid://c4vgraeuihv48"]
+
+[ext_resource type="Script" path="res://Objects/Gold.gd" id="1_ufeqd"]
+[ext_resource type="Texture2D" uid="uid://1gf6acolqdf5" path="res://Sprites/gold.png" id="1_xna8q"]
+[ext_resource type="Shader" path="res://Shaders/Gold.gdshader" id="2_t7j1a"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_cj5mv"]
+shader = ExtResource("2_t7j1a")
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_atl3j"]
+atlas = ExtResource("1_xna8q")
+region = Rect2(96, 32, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_o1npw"]
+atlas = ExtResource("1_xna8q")
+region = Rect2(0, 64, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_17dd5"]
+atlas = ExtResource("1_xna8q")
+region = Rect2(96, 64, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_fbehm"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_atl3j")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_o1npw")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_17dd5")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_aqn8q"]
+radius = 9.0
+
+[node name="Gold" type="Node2D"]
+script = ExtResource("1_ufeqd")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+material = SubResource("ShaderMaterial_cj5mv")
+sprite_frames = SubResource("SpriteFrames_fbehm")
+
+[node name="Tooltip" type="Control" parent="."]
+visible = false
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Label" type="Label" parent="Tooltip"]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 23.0
+text = "Hello World"
+
+[node name="Area2D" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+shape = SubResource("CircleShape2D_aqn8q")
+
+[connection signal="input_event" from="Area2D" to="." method="_on_input_event"]
+[connection signal="mouse_entered" from="Area2D" to="." method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="Area2D" to="." method="_on_mouse_exited"]

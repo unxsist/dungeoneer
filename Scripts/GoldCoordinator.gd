@@ -1,8 +1,13 @@
 extends Node
 
+var scene = null
 var tilemap: TileMap = null
 
-var treasury_data = {}
+var gold_nodes = {}
+
+func _ready():
+	var root = get_tree().root
+	scene = root.get_child(root.get_child_count() - 1)
 
 func reset():
 	self.tilemap = null
@@ -17,34 +22,21 @@ func setup_treasury():
 	for tile_pos in treasury_tiles:
 		create_treasury_tile_data(tile_pos)
 
-func create_treasury_tile_data(tile_pos: Vector2) -> TreasuryTileData:
-	var treasuryTileData = TreasuryTileData.new()
-	treasuryTileData.tile_pos = tile_pos
-	treasuryTileData.global_pos = tilemap.map_to_local(tile_pos)
-	treasuryTileData.gold = 0
+func create_treasury_tile_data(tile_pos: Vector2):
+	var gold = preload("res://Objects/Gold.tscn").instantiate()
+	scene.add_child(gold)	
 	
-	treasury_data[tile_pos] = treasuryTileData
-	return treasuryTileData
+	gold.gold = 0
+	gold.global_position = tilemap.map_to_local(tile_pos)
 	
-func deposit_gold(tile: TreasuryTileData, gold: int):
-	tile.gold += gold
-	update_cell_tile(tile)	
+	gold_nodes[gold.get_instance_id()] = gold
 	
-func get_available_treasury_tile_for_deposit(gold_deposit: int):
-	for tile_pos in treasury_data.keys():
-		if treasury_data[tile_pos].gold + gold_deposit <= treasury_data[tile_pos].max_gold:
-			return treasury_data[tile_pos]
-			
+func deposit_gold(goldNode: Gold, gold: int):
+	gold_nodes[goldNode.get_instance_id()].gold += gold
+	
+func get_gold_node_for_deposit(gold_deposit: int):
+	for gold in gold_nodes.values():
+		if gold.gold + gold_deposit < gold.max_gold:
+			return gold
+
 	return null
-	
-func update_cell_tile(tile_data: TreasuryTileData):	
-	tilemap.set_cell(0, tile_data.tile_pos, 0, Vector2(2, 1))
-	
-	if tile_data.percentage_filled() >= 1:
-		tilemap.set_cell(0, tile_data.tile_pos, 0, Vector2(3, 1))	
-	
-	if tile_data.percentage_filled() >= 40:
-		tilemap.set_cell(0, tile_data.tile_pos, 0, Vector2(4, 1))
-	
-	if tile_data.percentage_filled() >= 80:
-		tilemap.set_cell(0, tile_data.tile_pos, 0, Vector2(5, 1))
