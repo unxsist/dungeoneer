@@ -20,9 +20,9 @@ func setup_treasury():
 	var treasury_tiles = tilemap.get_used_cells_by_id(0, 0, Vector2(2, 1))
 	
 	for tile_pos in treasury_tiles:
-		create_treasury_tile_data(tile_pos)
+		create_gold_data(tile_pos)
 
-func create_treasury_tile_data(tile_pos: Vector2):
+func create_gold_data(tile_pos: Vector2):
 	var gold = preload("res://Objects/Gold.tscn").instantiate()
 	scene.add_child(gold)	
 	
