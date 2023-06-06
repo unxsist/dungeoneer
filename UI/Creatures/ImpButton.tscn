@@ -1,0 +1,32 @@
+[gd_scene load_steps=6 format=3 uid="uid://ds8cpfyeo04d7"]
+
+[ext_resource type="Texture2D" uid="uid://dtfp2ab07h4pj" path="res://Sprites/Characters/goblin_idle_anim_f0.png" id="2_8rpqj"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_1feng"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_6mwn3"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_3rm8r"]
+
+[node name="Button" type="Button"]
+theme_override_styles/normal = SubResource("StyleBoxEmpty_1feng")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_6mwn3")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_3rm8r")
+flat = true
+
+[node name="NinePatchRect" type="NinePatchRect" parent="."]
+custom_minimum_size = Vector2(25, 25)
+layout_mode = 2
+offset_right = 25.0
+offset_bottom = 25.0
+patch_margin_left = 5
+patch_margin_top = 5
+patch_margin_right = 5
+patch_margin_bottom = 5
+
+[node name="TextureRect" type="TextureRect" parent="NinePatchRect"]
+layout_mode = 2
+offset_right = 25.0
+offset_bottom = 25.0
+texture = ExtResource("2_8rpqj")
+stretch_mode = 3

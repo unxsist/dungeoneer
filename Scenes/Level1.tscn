@@ -4,7 +4,7 @@
 [ext_resource type="PackedScene" uid="uid://22wjls68o4qm" path="res://Tilemaps/Dungeon.tscn" id="2_6cyf0"]
 [ext_resource type="PackedScene" uid="uid://bmm0paylw80cb" path="res://Cameras/MoveableCamera.tscn" id="3_car5d"]
 [ext_resource type="PackedScene" uid="uid://dpmiqf4q5ufqn" path="res://Characters/Imp.tscn" id="4_i0id2"]
-[ext_resource type="PackedScene" uid="uid://c4vgraeuihv48" path="res://Objects/Gold.tscn" id="6_qo34t"]
+[ext_resource type="PackedScene" uid="uid://bdi4tdxnaywkf" path="res://UI/CreaturesUI.tscn" id="6_cku8y"]
 [ext_resource type="PackedScene" uid="uid://c1yoai3fvktjs" path="res://Scenes/SceneUtils/GlobalLightModulator.tscn" id="6_tpof2"]
 
 [node name="Level1" type="Node2D"]
@@ -44,5 +44,9 @@ visible = false
 
 [node name="Torches" type="Node" parent="."]
 
-[node name="Gold" parent="." instance=ExtResource("6_qo34t")]
-position = Vector2(262, 195)
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+
+[node name="CreaturesUI" parent="CanvasLayer" instance=ExtResource("6_cku8y")]
+offset_top = -35.0
+offset_right = 0.0
+offset_bottom = 0.0

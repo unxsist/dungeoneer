@@ -1,0 +1,37 @@
+[gd_scene load_steps=2 format=3 uid="uid://bdi4tdxnaywkf"]
+
+[ext_resource type="PackedScene" uid="uid://ds8cpfyeo04d7" path="res://UI/Creatures/ImpButton.tscn" id="1_m27uj"]
+
+[node name="CreaturesUI" type="Control"]
+layout_mode = 3
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -270.0
+offset_right = -480.0
+offset_bottom = -270.0
+grow_horizontal = 2
+grow_vertical = 0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="."]
+layout_mode = 2
+offset_right = 18.0
+offset_bottom = 18.0
+size_flags_vertical = 8
+
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer"]
+layout_mode = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="VBoxContainer/HBoxContainer"]
+layout_mode = 2
+theme_override_constants/margin_left = 5
+theme_override_constants/margin_top = 5
+theme_override_constants/margin_right = 5
+theme_override_constants/margin_bottom = 5
+
+[node name="GridContainer" type="GridContainer" parent="VBoxContainer/HBoxContainer/MarginContainer"]
+layout_mode = 2
+
+[node name="ImpButton" parent="VBoxContainer/HBoxContainer/MarginContainer/GridContainer" instance=ExtResource("1_m27uj")]
+layout_mode = 2

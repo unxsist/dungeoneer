@@ -4,7 +4,7 @@ func _ready():
 	$SelectionCoordinator.set_tilemap(self)
 	$SelectionCoordinator.connect("selection_created", Callable(_on_selection_created))
 
-func _input(event):
+func _unhandled_input(event):
 	if event is InputEventMouseButton:			
 		if event.button_index == MOUSE_BUTTON_LEFT:
 			if event.pressed:

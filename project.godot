@@ -21,6 +21,7 @@ BeehaveGlobalMetrics="*res://addons/beehave/metrics/beehave_global_metrics.gd"
 TileCoordinator="*res://Scripts/TileCoordinator.gd"
 TorchPlacement="*res://Scripts/TorchPlacement.gd"
 GoldCoordinator="*res://Scripts/GoldCoordinator.gd"
+CreatureCoordinator="*res://Scripts/CreatureCoordinator.gd"
 
 [display]
 

@@ -165,3 +165,8 @@ func _on_claim_timer_timeout():
 		$ClaimParticle.restart()
 		$Claim/SoundEffect.play()
 		TileCoordinator.claim_tile(claiming_tile)
+
+func _input_event(viewport, event, shape_idx):
+	if event is InputEventMouseButton and event.is_pressed():
+		if event.button_index == MOUSE_BUTTON_LEFT:
+			CreatureCoordinator.pickup_creature(self)

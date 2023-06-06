@@ -114,6 +114,7 @@ _data = {
 }
 
 [node name="Imp" type="CharacterBody2D"]
+input_pickable = true
 script = ExtResource("1_mmkv7")
 
 [node name="ClaimParticle" type="GPUParticles2D" parent="."]
