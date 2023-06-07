@@ -140,9 +140,13 @@ func can_do_damage_by_imp(tile: DigTileData):
 	
 	return imp.position.distance_to(tile.global_pos) < 35
 
-func cancel_assignment(tile: DigTileData) -> void:
+func cancel_digging_assignment(tile: DigTileData) -> void:
 	assignments[tile].stop_digging()
 	assignments.erase(tile)
+	
+func cancel_claiming_assignment(tile: DigTileData) -> void:
+	claim_assignments[tile].stop_claiming()
+	claim_assignments.erase(tile)
 
 func claim_tile(tile: DigTileData) -> void:
 	if not can_claim_tile_by_imp(tile):
@@ -173,12 +177,12 @@ func get_unclaimed_tiles() -> Array:
 	
 func get_available_imps_for_digging() -> Array[Imp]:
 	return imps.filter(func(imp: Imp):
-		return imp.can_dig() and not imp.is_digging()
+		return imp.can_dig() and not imp.is_digging() and not imp.is_picked_up()
 	)
 	
 func get_available_imps_for_claiming() -> Array[Imp]:
 	return imps.filter(func(imp: Imp):
-		return not imp.is_digging() and not imp.is_claiming()
+		return not imp.is_digging() and not imp.is_claiming() and not imp.is_picked_up()
 	)
 	
 func wall_clicked(tile_pos: Vector2):

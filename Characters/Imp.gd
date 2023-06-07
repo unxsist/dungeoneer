@@ -25,6 +25,23 @@ var claiming_tile: DigTileData = null
 @export var max_gold: int = 4000
 var gold_carrying = 0
 
+var picked_up = false
+func pick_up():
+	self.picked_up = true
+	
+	if is_digging():
+		TileCoordinator.cancel_digging_assignment(digging_tile)
+		
+	if is_claiming():
+		TileCoordinator.cancel_claiming_assignment(claiming_tile)
+		
+func drop():
+	self.picked_up = false
+	$AnimatedSprite2D.play("Idle")
+	initial_position = position
+	target_position = position
+	navigation_agent.target_position = target_position
+	
 func can_dig():
 	return gold_carrying < max_gold
 
@@ -33,6 +50,9 @@ func is_digging():
 	
 func is_claiming():
 	return claiming
+	
+func is_picked_up():
+	return picked_up
 	
 func start_gold_deposit(gold: Gold):
 	if depositing:
@@ -84,7 +104,7 @@ func stop_claiming():
 	navigation_agent.target_position = position
 
 func _ready():
-	$AnimatedSprite2D.animation = "Idle"
+	$AnimatedSprite2D.play("Idle")
 	navigation_agent.velocity_computed.connect(Callable(_on_velocity_computed))
 	initial_position = position
 	target_position = initial_position
@@ -112,7 +132,7 @@ func _process(delta):
 			navigation_agent.target_position = target_position
 	elif navigation_agent.is_navigation_finished() and digging:
 		if not can_dig():
-			TileCoordinator.cancel_assignment(digging_tile)
+			TileCoordinator.cancel_digging_assignment(digging_tile)
 			return
 
 		if not $Shovel.visible:

@@ -13,6 +13,9 @@ func _ready():
 	scene.add_child(tooltip)
 	
 func pickup_creature(node: Node2D):
+	if node.has_method("pick_up"):
+		node.pick_up()
+	
 	pickedUpCreatures.push_back(node)
 	node.get_parent().remove_child(node)
 	
@@ -24,7 +27,10 @@ func drop_creature():
 	if pickedUpCreatures.size() > 0:
 		var creature = pickedUpCreatures.pop_front()
 		creature.global_position = self.get_global_mouse_position()
-		creature._ready()
+		
+		if creature.has_method("drop"):
+			creature.drop()
+		
 		scene.add_child(creature)
 		tooltip.pop_from_tooltip()
 		
